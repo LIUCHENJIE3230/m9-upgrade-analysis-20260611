@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>问界 M9 升级价值评估</title>
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --paper: #fffdf9;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #ddd2c2;
+      --accent: #b45309;
+      --accent-2: #7c2d12;
+      --soft: #f7e9d7;
+      --good: #14532d;
+      --warn: #92400e;
+      --bad: #991b1b;
+      --shadow: 0 18px 60px rgba(82, 51, 17, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(180, 83, 9, 0.14), transparent 26%),
+        radial-gradient(circle at top right, rgba(124, 45, 18, 0.12), transparent 22%),
+        linear-gradient(180deg, #f9f3eb 0%, var(--bg) 100%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(180, 83, 9, 0.05), transparent 18%),
+        linear-gradient(0deg, rgba(124, 45, 18, 0.03), transparent 24%);
+      pointer-events: none;
+    }
+
+    .inner {
+      position: relative;
+      padding: 22mm 18mm 20mm;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14mm;
+      margin-bottom: 12mm;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #2a2119;
+    }
+
+    .subhead {
+      margin: 14px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 95%;
+    }
+
+    .meta-grid,
+    .score-grid,
+    .tri-grid,
+    .scene-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 14mm;
+    }
+
+    .meta-card,
+    .score-card,
+    .tri-card,
+    .scene-card,
+    .summary-box,
+    .note-box {
+      background: rgba(255, 251, 245, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .meta-card {
+      padding: 12px;
+    }
+
+    .meta-card .label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-card .value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2d241c;
+    }
+
+    h2 {
+      margin: 14mm 0 6mm;
+      font-size: 19px;
+      color: #2d241c;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .summary-box {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #fff8ef 0%, #fffdf9 100%);
+    }
+
+    .summary-box strong {
+      color: var(--accent-2);
+    }
+
+    .tri-grid {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 8px;
+    }
+
+    .tri-card {
+      padding: 14px;
+    }
+
+    .tri-card h3,
+    .score-card h3,
+    .scene-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #2d241c;
+    }
+
+    .tri-card p,
+    .score-card p,
+    .scene-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      color: #3a2b1d;
+      font-weight: 700;
+    }
+
+    td strong {
+      color: #3a2b1d;
+    }
+
+    .scene-grid {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 8px;
+    }
+
+    .scene-card {
+      padding: 14px;
+    }
+
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .score-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 8px;
+    }
+
+    .score-card {
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .money-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .note-box {
+      padding: 14px 16px;
+      background: #fffbf5;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+
+    .pill.good {
+      color: var(--good);
+      background: #edf9f0;
+      border-color: #b7e1bf;
+    }
+
+    .pill.warn {
+      color: var(--warn);
+      background: #fff4df;
+      border-color: #f1d8a4;
+    }
+
+    .pill.bad {
+      color: var(--bad);
+      background: #fdf0f0;
+      border-color: #efc2c2;
+    }
+
+    .footer {
+      margin-top: 12mm;
+      padding-top: 6mm;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: #7b6f61;
+    }
+
+    .footer a {
+      color: #7b6f61;
+      text-decoration: none;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .inner {
+        padding: 14mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="inner">
+      <section class="hero">
+        <div class="eyebrow">AITO M9 Upgrade Review</div>
+        <h1>24款问界 M9 增程 Ultra 六座<br />升级 26款硬件包，值不值？</h1>
+        <p class="subhead">
+          这份评估不只列“加了什么硬件”，而是把每一项升级翻译成你真实开车能感受到的差别：
+          雨夜更稳了多少、地库更安心多少、智驾会不会更少接管，以及这笔净价约 4.25 万元的升级到底是在买参数还是买体验。
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="label">评估车型</div>
+            <div class="value">24款 M9 增程 Ultra 六座</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">当前里程</div>
+            <div class="value">3万公里以上</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">升级报价</div>
+            <div class="value">5 万 - 0.75 万 = 4.25 万</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">用车周期</div>
+            <div class="value">计划再开 3 年以上</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>一句话结论</h2>
+        <div class="summary-box">
+          <p><strong>纯经济角度：</strong>不划算。升级费未来大概率回收不回来。</p>
+          <p><strong>长期自用角度：</strong>有价值，但属于“体感明确、价格偏贵”的功能升级。</p>
+          <p><strong>最值的部分：</strong>地库、窄路、泊车、雨夜高速这些高风险场景里的感知补强。</p>
+          <p><strong>最该避开的误区：</strong>这不是把 24 款完整变成 26 款整车，只是把智驾感知和域控尽量往 26 款靠拢。</p>
+        </div>
+
+        <div class="tri-grid">
+          <article class="tri-card">
+            <h3>推荐升级的人</h3>
+            <p>高频用智驾、常跑夜路雨路、地库复杂、还准备继续开 3 年以上。</p>
+          </article>
+          <article class="tri-card">
+            <h3>不推荐升级的人</h3>
+            <p>更看重保值回收，或只是偶尔用智驾，主要想“追平新款配置表”。</p>
+          </article>
+          <article class="tri-card">
+            <h3>核心判断</h3>
+            <p>这笔净价约 4.25 万元更像是“买未来 3 年的更稳、更安心”，不是“买回本”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>升级项目，翻译成你能感受到的变化</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">升级了什么</th>
+              <th style="width: 36%;">功能层面影响</th>
+              <th style="width: 40%;">你开起来会有什么差别</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>896线双光路前向激光雷达</strong></td>
+              <td>前方看得更远、更细，对远处静止物、异形障碍、小目标的识别更稳。</td>
+              <td>高速上前车急减速、夜里远处障碍、施工锥桶和黑色静止车，系统更早发现，减速和刹车更从容。</td>
+            </tr>
+            <tr>
+              <td><strong>4个高精度固态激光雷达</strong></td>
+              <td>补强车身两侧和近距离盲区，对低矮、贴边、悬空障碍更敏感。</td>
+              <td>地库、窄路、贴边会车、贴墙挪车更安心。对路沿、地锁、矮桩、外凸障碍更容易提前报码。</td>
+            </tr>
+            <tr>
+              <td><strong>5个4D毫米波雷达</strong></td>
+              <td>在雨雾、逆光、扬尘等视觉吃亏的环境下，目标距离和速度判断更稳。</td>
+              <td>雨夜跟车、高速被加塞、雾天前车突然减速时，不容易“看丢”动态目标，反应更稳。</td>
+            </tr>
+            <tr>
+              <td><strong>智驾域控升级</strong></td>
+              <td>多传感器融合、决策和执行策略更强，不只是“看见”，更是“更像人地处理”。</td>
+              <td>变道、跟车、减速、绕障更连贯，少一点机械感和临近才处理的突兀感。</td>
+            </tr>
+            <tr>
+              <td><strong>软件刷新 / ADS 代际升级</strong></td>
+              <td>场景策略更成熟，复杂道路的处理逻辑更敢用、更少犹豫。</td>
+              <td>城区领航更少莫名停顿，泊车和复杂地库成功率更容易提升。很多提升来自算法，不全是雷达数量。</td>
+            </tr>
+            <tr>
+              <td><strong>车外麦克风与配套件更换</strong></td>
+              <td>增强环境声源识别和新硬件配套标定，偏安全冗余和整套系统适配。</td>
+              <td>对日常爽感最弱，但对特殊场景和系统稳定性有补益，属于“你不一定天天感觉到，但最好有”的一类。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>按场景看，哪里最有体感</h2>
+        <div class="scene-grid">
+          <article class="scene-card">
+            <h3>高速领航</h3>
+            <ul>
+              <li>更早发现远处静止风险，给系统更多减速时间。</li>
+              <li>对突然插入车辆的速度判断更稳，高速加塞场景更有价值。</li>
+              <li>体感是“更从容”，不是“立刻变成完全不同的一台车”。</li>
+            </ul>
+          </article>
+          <article class="scene-card">
+            <h3>城区智驾</h3>
+            <ul>
+              <li>对路边乱停、临时施工、异形障碍处理更成熟。</li>
+              <li>更少“看见了但犹豫”，但提升里很大一部分来自算法代际。</li>
+              <li>有提升，但未必值到净价约 4.25 万元这种量级。</li>
+            </ul>
+          </article>
+          <article class="scene-card">
+            <h3>泊车 / 地库 / 窄路</h3>
+            <ul>
+              <li>这是最容易有体感的部分。</li>
+              <li>低矮障碍、贴边通过、窄位泊入更容易被识别。</li>
+              <li>如果你每天出入复杂地库，这部分价值比参数表更真实。</li>
+            </ul>
+          </article>
+          <article class="scene-card">
+            <h3>雨夜 / 雾天 / 逆光</h3>
+            <ul>
+              <li>4D 毫米波雷达在这类场景特别值钱。</li>
+              <li>能见度差时，动态目标的连续判断更稳。</li>
+              <li>不是魔法，但确实更适合“视觉不舒服”的天气。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>最直观的 5 个例子</h2>
+        <div class="scene-grid">
+          <article class="scene-card">
+            <h3>1. 雨夜高速前车急减速</h3>
+            <p>升级后更可能更早确认前车速度变化，减少“临近再一脚刹”的情况，体感是更平顺更稳。</p>
+          </article>
+          <article class="scene-card">
+            <h3>2. 地库低矮地锁 / 半截石墩</h3>
+            <p>固态激光雷达对这类低矮近距目标更友好，泊车和挪车时你会明显更有底。</p>
+          </article>
+          <article class="scene-card">
+            <h3>3. 高速被旁车突然加塞</h3>
+            <p>4D 毫米波雷达更擅长盯速度变化，升级后系统更容易提前松电、轻刹，不至于太晚反应。</p>
+          </article>
+          <article class="scene-card">
+            <h3>4. 施工路段锥桶和异形障碍</h3>
+            <p>官网也明确强调对小目标、低矮、悬空、异形障碍识别更强，升级后更容易提前把这类障碍“当回事”。</p>
+          </article>
+          <article class="scene-card">
+            <h3>5. 窄路会车，右侧贴路沿和墙角</h3>
+            <p>这正是近距侧向感知发挥价值的地方。你会觉得系统更懂边界，低速蠕行更安心。</p>
+          </article>
+          <article class="scene-card">
+            <h3>一句话总结</h3>
+            <p>最明显的不是“加了896线雷达”，而是“更早发现风险、低速更不虚、恶劣天气更稳”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>哪些升级最有体感，哪些更多是安全冗余</h2>
+        <div class="note-box">
+          <span class="pill good">高频体感型</span>
+          <span class="pill good">固态激光雷达</span>
+          <span class="pill good">ADS代际更新</span>
+          <span class="pill good">域控升级</span>
+          <span class="pill warn">低频保命型</span>
+          <span class="pill warn">4D毫米波雷达</span>
+          <span class="pill warn">前向高精度感知冗余</span>
+          <span class="pill bad">宣传强于体感</span>
+          <span class="pill bad">单纯堆参数名称</span>
+          <p style="margin-top: 10px;">
+            真正最容易让你每天感受到差别的，是地库、泊车、窄路、低速贴边这些场景。
+            真正最容易在关键时刻救命的，是雨夜高速、恶劣天气和前方突发风险时的感知冗余。
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>经济账：把贬值和升级费分开看</h2>
+        <div class="money-box">
+          <div class="note-box">
+            <h3 style="margin-top: 0;">已经发生的贬值</h3>
+            <p>24款问界 M9 公开上市时，问界 M9 两个主版本公开售价为 <strong>46.98 万</strong> 和 <strong>56.98 万</strong>。按你的 <strong>24款增程 Ultra 六座</strong>，这里以 <strong>56.98 万</strong> 为基线。</p>
+            <p>到 <strong>2026年6月11日</strong>，按 3 万公里以上估算，当前合理残值大致可按 <strong>42 万 - 46 万</strong> 这一带理解，对应总贬值约 <strong>11 万 - 15 万</strong>。</p>
+            <p><strong>重点：</strong>这部分亏损已经发生，不应该成为你再花净价约 4.25 万元升级的理由。</p>
+          </div>
+          <div class="note-box">
+            <h3 style="margin-top: 0;">升级费能回收多少</h3>
+            <p>这笔 <strong>5 万元报价、减去 0.75 万元小蓝灯减免后约 4.25 万元</strong> 的升级费，未来卖车时大概率 <strong>回收不了</strong>。</p>
+            <p>更现实的判断是，它也许能帮助你多卖 <strong>1 万 - 2 万多</strong>，但很难按 1:1 收回。</p>
+            <p>也就是说，它更像是一笔“买未来 3 年更稳更安心”的消费，不是投资。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>最终建议</h2>
+        <div class="score-grid">
+          <article class="score-card">
+            <span class="score">2/10</span>
+            <h3>为了保值去升</h3>
+            <p>不建议。回本能力弱。</p>
+          </article>
+          <article class="score-card">
+            <span class="score">7/10</span>
+            <h3>为了地库和低速安心</h3>
+            <p>这是最容易值回体感的方向。</p>
+          </article>
+          <article class="score-card">
+            <span class="score">6.5/10</span>
+            <h3>为了智驾更稳</h3>
+            <p>有用，但价格偏高。</p>
+          </article>
+          <article class="score-card">
+            <span class="score">4/10</span>
+            <h3>为了追平26款</h3>
+            <p>不现实。整车级能力仍有差距。</p>
+          </article>
+        </div>
+
+        <div class="summary-box" style="margin-top: 10px;">
+          <p><strong>我的结论：</strong>如果升级净价能压到 <strong>4 万内</strong>，而且你是重度智驾用户，我会偏向“可以升”。</p>
+          <p>以你现在这笔 <strong>5 万元报价、减去 0.75 万元小蓝灯减免后约 4.25 万元</strong> 来看，我只会给出“有条件推荐”：你必须是真的高频用智驾、常跑夜雨高速、常进复杂地库、又准备继续开 3 年以上，才更接近值得。</p>
+          <p>否则，不升级、继续开原车，整体会更理性。</p>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div>官方数据来源：</div>
+        <div><a href="https://hima.auto/wenjie/">鸿蒙智行问界官网</a> · <a href="https://hima.auto/wenjie/m9-new/">问界 M9 官方详情页</a></div>
+        <div style="margin-top: 6px;">公开发布价格与历代信息辅助参考：<a href="https://zh.wikipedia.org/wiki/%E9%97%AE%E7%95%8CM9">问界M9词条整理</a> · <a href="https://en.wikipedia.org/wiki/AITO_M9">AITO M9 条目信息整理</a></div>
+        <div style="margin-top: 6px;">说明：二手残值部分没有官方统一指导价，文中为基于当前市场情况的保守估算，不视作官方成交价承诺。</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
